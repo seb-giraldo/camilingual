@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { Icon } from "./Icon";
 
-const headshotMask =
-  "radial-gradient(90% 80% at 50% 45%, black 45%, rgba(0, 0, 0, 0.6) 70%, transparent 100%)";
+const headshotMask = "radial-gradient(90% 80% at 50% 45%, black 45%, rgba(0, 0, 0, 0.6) 70%, transparent 100%)";
 
 export function Hero() {
   return (
@@ -11,14 +10,12 @@ export function Hero() {
       <div className="pointer-events-none absolute -top-24 -left-20 h-96 w-96 rounded-full bg-skyline/25 blur-3xl" />
       <div className="pointer-events-none absolute top-1/2 right-0 h-[480px] w-[480px] rounded-full bg-tangerine/15 blur-3xl" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 h-full">
-        <div className="flex items-center justify-center gap-12 lg:grid-cols-12 lg:gap-8 h-full">
-          <div className="flex flex-col items-start gap-6 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-skyline/50 bg-skyline/20 px-3.5 py-1.5 text-ocean">
+      <div className="relative z-10 justify-center flex mx-auto max-w-7xl px-6 h-full items-center">
+        <div className="flex flex-col-reverse xl:flex-row xl:items-center justify-center gap-4 xl:gap-12 h-fit">
+          <div className="flex flex-col justify-center text-center xl:text-start xl:items-start gap-6 xl:col-span-7 xl:pb-24">
+            <div className="hidden xl:inline-flex items-center gap-2 rounded-full border border-skyline/50 bg-skyline/20 px-3.5 py-1.5 text-ocean">
               <span className="h-2 w-2 animate-pulse rounded-full bg-ocean" />
-              <span className="text-xs font-extrabold uppercase tracking-wider">
-                English &amp; Spanish Tutoring
-              </span>
+              <span className="text-xs font-extrabold uppercase tracking-wider">English &amp; Spanish Tutoring</span>
             </div>
 
             <h1 className="font-serif text-5xl leading-[1.08] font-extrabold tracking-tight text-ink sm:text-6xl lg:text-7xl">
@@ -26,11 +23,16 @@ export function Hero() {
             </h1>
 
             <p className="max-w-xl font-serif text-2xl leading-snug font-bold text-ocean sm:text-3xl">
-              One language stands between you and your goals. Let’s bridge the
-              gap.
+              One language stands between you and your goals. Let’s bridge the gap.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap justify-center items-center gap-4 pt-2">
+              <a
+                href="#about"
+                className="xl:hidden rounded-xl bg-toffee/95 px-7 py-3.5 text-base font-bold text-white shadow-md shadow-toffee/20 transition-all hover:scale-98 active:scale-95 active:bg-toffee/100"
+              >
+                Learn About Cami
+              </a>
               <a
                 href="#courses"
                 className="rounded-xl bg-ocean/95 px-7 py-3.5 text-base font-bold text-white shadow-md shadow-ocean/20 transition-all hover:scale-98 active:scale-95 active:bg-ocean/100"
@@ -45,7 +47,7 @@ export function Hero() {
               </a>
             </div>
 
-            <div className="flex flex-wrap items-center gap-6 pt-4 text-xs font-semibold text-ink/70">
+            <div className="flex flex-wrap justify-center xl:justify-start items-center gap-6 pt-4 text-xs font-semibold text-ink/70">
               <div className="flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-1.5 shadow-soft">
                 <Icon name="star" filled className="text-lg text-tangerine" />
                 <span className="font-bold text-ink">4.9/5 Rating</span>
@@ -58,45 +60,33 @@ export function Hero() {
             </div>
           </div>
 
-          <div
-            id="about"
-            className="relative flex justify-center h-full mt-[38vh] lg:col-span-5 lg:justify-end"
-          >
-            <div className="relative w-full max-w-md z-2">
-              <div className="absolute -top-40 right-7 z-20 flex rotate-6 items-center gap-2 rounded-2xl border border-line bg-white px-4 py-2 shadow-float transition-transform hover:rotate-8">
+          <div id="about" className="relative flex justify-center items-center h-full lg:col-span-5 lg:justify-end">
+            <div className="relative items-center w-full h-full max-w-xl z-2">
+              <div className="absolute hidden xl:flex top-2 xl:-top-40 right-7 z-20  rotate-6 items-center gap-2 rounded-2xl border border-line bg-white px-4 py-2 shadow-float transition-transform hover:rotate-8">
                 <span className="h-2.5 w-2.5 rounded-full bg-toffee" />
-                <span className="text-xs font-extrabold text-ink">
-                  Bilingual Native Coach
-                </span>
+                <span className=" text-xs font-extrabold text-ink">Bilingual Native Coach</span>
               </div>
 
               <figure
-                className="flex w-78 absolute z-0 left-1/2 -translate-x-1/2 -top-41"
+                className="flex mx-auto w-50 xl:w-80 sm:w-70 z-0 xl:absolute xl:left-1/2 xl:-translate-x-1/2 xl:-top-41"
                 style={{
-                  background:
-                    "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.7) 0%, rgba(250,247,242,0) 70%)",
+                  background: "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.7) 0%, rgba(250,247,242,0) 70%)",
                   maskImage: headshotMask,
                   WebkitMaskImage: headshotMask,
                 }}
               >
-                <img
-                  src="headshot.jpg"
-                  alt="Headshot"
-                  className="h-full w-full rounded-full"
-                />
+                <img src="headshot.jpg" alt="Headshot" className="h-full w-full rounded-full" />
               </figure>
-              <div className="relative flex w-full items-center justify-center pt-8 pb-8">
+              <div className="absolute xl:relative flex w-full items-center justify-center pt-8 pb-8 top-19.5 sm:top-34 xl:top-0">
                 <div className="relative flex w-full flex-col items-center justify-center p-6 text-center">
-                  <h3 className="font-serif text-[20px] font-bold text-sand/100 z-2">
-                    Camila Giraldo
-                  </h3>
-                  <p className="mt-0.5 text-sm font-semibold text-sand/90 z-2">
+                  <h3 className="font-serif text-sm sm:text-[20px] font-bold text-sand/100 z-2">Camila Giraldo</h3>
+                  <p className="sm:mt-0.5 text-xs sm:text-sm font-semibold text-sand/90 z-2">
                     Founder &amp; Bilingual Tutor
                   </p>
                 </div>
               </div>
 
-              <div className="relative z-20 mx-2 -mt-10 rounded-2xl border border-line bg-white/95 p-4 shadow-panel backdrop-blur-md transition-all hover:shadow-2xl lg:-mt-12">
+              <div className=" hidden xl:block relative -z-1 mx-2 -mt-10 rounded-2xl border border-line bg-white/95 p-4 shadow-panel backdrop-blur-md transition-all hover:shadow-2xl lg:-mt-12">
                 <div className="mb-2 flex items-center justify-between">
                   <h4 className="flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-ocean">
                     <Icon name="psychology" className="text-base" />
@@ -108,30 +98,21 @@ export function Hero() {
                 </div>
                 <div className="text-xs leading-relaxed text-ink/80 sm:text-sm">
                   Hello! I'm
-                  <strong className="text-toffee/80"> Camila Giraldo,</strong> a
-                  bilingual tutor with 10+ years of teaching experience and TEFL
-                  certification. As the proud daughter of Colombian immigrants,
-                  I bring native Spanish fluency and a passion for language
-                  immersion.
+                  <strong className="text-toffee/80"> Camila Giraldo,</strong> a bilingual tutor with 10+ years of
+                  teaching experience and TEFL certification. As the proud daughter of Colombian immigrants, I bring
+                  native Spanish fluency and a passion for language immersion.
                   <br />
                   <p className="mt-2">
-                    My goal is to help you connect more deeply with diverse
-                    cultures while bringing a bold work ethic, resilient
-                    attitude, and compassionate approach to everything I do.
-                    Whether you're learning solo, with your children, or in a
-                    group—together, we will build those bilingual bridges!
+                    My goal is to help you connect more deeply with diverse cultures while bringing a bold work ethic,
+                    resilient attitude, and compassionate approach to everything I do. Whether you're learning solo,
+                    with your children, or in a group—together, we will build those bilingual bridges!
                   </p>
                 </div>
-                <Link
-                  className="text-xs leading-relaxed text-ocean/80 hover:text-ocean/100 sm:text-sm"
-                  href="/about"
-                >
+                <Link className="text-xs leading-relaxed text-ocean/80 hover:text-ocean/100 sm:text-sm" href="/about">
                   Learn More
                 </Link>
                 <div className="mt-3 flex items-center justify-between border-t border-skyline/20 pt-3 text-xs">
-                  <span className="font-semibold text-ocean">
-                    Fluent in English &amp; Español
-                  </span>
+                  <span className="font-semibold text-ocean">Fluent in English &amp; Español</span>
                   <span className="font-bold text-toffee">DELE &amp; TEFL</span>
                 </div>
               </div>

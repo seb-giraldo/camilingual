@@ -115,7 +115,7 @@ const courses: Course[] = [
 function CourseCard({ course }: { course: Course }) {
   const accent = accents[course.accent];
   return (
-    <article className="embla__slide group flex w-full shrink-0 snap-start flex-col justify-between rounded-3xl border-2 border-line-strong bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(25%-18px)]">
+    <article className="embla__slide group flex w-full shrink-0 snap-start flex-col justify-between rounded-3xl border-2 border-line-strong bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl lg:w-[calc(50%-12px)] xl:w-[calc(33.333%-16px)] ">
       <div>
         <div className="mb-4 flex items-center justify-between">
           <span
@@ -183,19 +183,19 @@ export function Courses() {
         className="relative embla__viewport mx-auto max-w-7xl px-6 overflow-hidden"
         ref={emblaRef}
       >
-        <div className="embla__container flex justify-start gap-4">
+        <div className="embla__container flex justify-start gap-4 py-4">
           {courses.map((course) => (
             <CourseCard key={course.tag} course={course} />
           ))}
         </div>
         <button
-          className="embla__prev absolute top-1/2 -translate-y-1/2 -left-0 xl:hidden"
+          className="embla__prev absolute top-1/2 -translate-y-1/2 -left-0"
           onClick={scrollPrev}
         >
           <IoIosArrowDropleftCircle className="rounded-full text-[45px]" />
         </button>
         <button
-          className="embla__prev absolute top-1/2 -translate-y-1/2 -right-0 xl:hidden"
+          className="embla__prev absolute top-1/2 -translate-y-1/2 -right-0"
           onClick={scrollNext}
         >
           <IoIosArrowDroprightCircle className="rounded-full text-[45px]" />
