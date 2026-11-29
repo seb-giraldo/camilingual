@@ -1,10 +1,8 @@
 "use client";
+import type { ReactNode } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { Icon } from "./Icon";
-import {
-  IoIosArrowDropleftCircle,
-  IoIosArrowDroprightCircle,
-} from "react-icons/io";
+import { IoIosArrowDropleftCircle, IoIosArrowDroprightCircle } from "react-icons/io";
 
 type Accent = "ocean" | "toffee";
 
@@ -13,18 +11,15 @@ type Course = {
   meta: string;
   icon: string;
   title: string;
-  description: string;
+  /** Plain text, or JSX for multiple paragraphs / lists. */
+  description: ReactNode;
   highlights: string[];
-  footnote: string;
   cta: { label: string; href: string };
   accent: Accent;
 };
 
 // Full class strings so Tailwind can see them.
-const accents: Record<
-  Accent,
-  { badge: string; text: string; iconBox: string; titleHover: string }
-> = {
+const accents: Record<Accent, { badge: string; text: string; iconBox: string; titleHover: string }> = {
   ocean: {
     badge: "bg-ocean",
     text: "text-ocean",
@@ -41,12 +36,23 @@ const accents: Record<
 
 const courses: Course[] = [
   {
-    tag: "Private English tutoring",
+    tag: "Private English Tutoring",
     meta: "CEFR Levels A1-C2",
     icon: "person_pin",
     title: "Private English tutoring for all ages",
-    description:
-      "Knowing English can be a great tool for your personal growth! It can open up endless opportunities to make connections and advance professionally. Whatever the goal may be, I will design carefully curated courses based on your personal language goals and learning style.",
+    description: (
+      <>
+        <p>
+          Knowing English can be a great tool for your personal growth! It can open up endless opportunities to make
+          connections and advance professionally. Likewise, after moving to a new community or country, it can be the
+          main tool used to connect with those around you.
+        </p>
+        <p>
+          Whatever the goal may be, I will design carefully curated courses based on your personal language goals and
+          learning style! My objective is to give you all the tools necessary to meet your language goals!
+        </p>
+      </>
+    ),
     highlights: [
       "In person or online",
       "Personalized Lesson Plan created from Initial Assessment and Questionnaire",
@@ -54,59 +60,102 @@ const courses: Course[] = [
       "Course can be edited based on your pace",
       "Extra learning materials always provided",
     ],
-    footnote: "Tailored Pace",
     cta: { label: "Enroll Now", href: "#trial" },
     accent: "ocean",
   },
   {
-    tag: "Private Spanish tutoring",
+    tag: "Private Spanish Tutoring",
     meta: "CEFR Levels A1-C2",
     icon: "translate",
     title: "Private Spanish tutoring for all ages",
-    description:
-      "Learning Spanish can open doors for you that you may have never imagined! Spanish acquisition gives you the opportunity to make connections and advance professionally. Have you wanted to learn Spanish to connect with your coworker, friends, or partner? Have a trip planned to a predominantly Spanish speaking country and want to be more immersed in the culture? Maybe you studied Spanish in grade school or high school and retained nothing outside of a few words or phrases and want to build on that. Taking a college course and need more guided assistance?  It’s also possible that you have that foundation already and want a more in depth understanding of the language. Whatever the reason may be, I can create a curated course plan just for you.",
+    description: (
+      <>
+        <p>
+          Learning Spanish can open doors for you that you may have never imagined! Spanish acquisition gives you the
+          opportunity to make connections and advance professionally.
+        </p>
+        <p>
+          Have you wanted to learn Spanish to connect with your coworker, friends, or partner? Have a trip planned to a
+          predominantly Spanish speaking country and want to be more immersed in the culture? Maybe you studied Spanish
+          in grade school or high school and retained nothing outside of a few words or phrases and want to build on
+          that. Taking a college course and need more guided assistance? It’s also possible that you have that
+          foundation already and want a more in depth understanding of the language.
+        </p>
+        <p>Whatever the reason may be, I can create a curated course plan just for you.</p>
+      </>
+    ),
     highlights: [
-      "In person or online",
-      "Personalized Lesson Plan created from Initial Assessment and Questionnaire",
-      "Course catered to your objective and learning style",
-      "Course can be edited based on your pace",
-      "Extra learning materials always provided",
-    ],
-    footnote: "Full Immersion",
-    cta: { label: "Enroll Now", href: "#trial" },
-    accent: "toffee",
-  },
-  {
-    tag: "Cohort Studio",
-    meta: "Max 5 Students",
-    icon: "groups",
-    title: "Group classes for English and Spanish",
-    description:
-      "Are you more motivated by learning alongside others? Looking to build a community of people with shared goals and experiences? Maybe you have a group of friends already that want an immersive language experience together! If any of these sound like you, group classes are the way to go! Group classes are separated by four levels of acquisition",
-    highlights: [
-      "1- CEFR Levels A1 - A2",
+      "1- CEFR Levels A1 - A2 ",
       "2- CEFR Levels B1 - B2",
       "3- CEFR Levels C1 - C2",
       "4- CEFR Levels D1 - D2",
     ],
-    footnote: "Community Powered",
+    cta: { label: "Enroll Now", href: "#trial" },
+    accent: "toffee",
+  },
+  {
+    tag: "Group Lessons",
+    meta: "Max 5 Students",
+    icon: "groups",
+    title: "Group classes for English and Spanish",
+    description: (
+      <>
+        <p>
+          Are you more motivated by learning alongside others? Looking to build a community of people with shared goals
+          and experiences? Maybe you have a group of friends already that want an immersive language experience
+          together! If any of these sound like you, group classes are the way to go! Group classes are separated by four
+          levels of acquisition:
+        </p>
+        <p>
+          Group classes offer a dynamic way to immerse yourself in a new language by learning alongside peers who share
+          your journey. Organized into 10-week semesters, each course follows a structured curriculum tailored to your
+          current proficiency level rather than the individualized goals of private lessons. To reinforce what you learn
+          in class, all students receive ongoing study materials and complete regular homework assignments.
+        </p>
+        <p>Group classes are held in two formats:</p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>In person at a local library in the Greenville SC area once a week.</li>
+          <li>Online through Zoom around 6-9 P.M EST once a week.</li>
+        </ul>
+        <p>1- CEFR Levels A1 - A2</p>
+        <p>2- CEFR Levels B1 - B2</p>
+        <p>3- CEFR Levels C1 - C2</p>
+        <p>4- CEFR Levels D1 - D2</p>
+      </>
+    ),
+    highlights: [
+      "In person or online",
+      "Dynamic community based learning",
+      "Immersive experience",
+      "Tailored to your level of language acquisition ",
+      "Groups can be your family and friends!",
+    ],
     cta: { label: "Join Cohort", href: "#trial" },
     accent: "ocean",
   },
   {
-    tag: "Staff Training",
+    tag: "Staff Tutoring",
     meta: "Custom Syllabus",
     icon: "business_center",
     title: "Staff language training for a variety of professions",
-    description:
-      "Having your staff learn a new language can grow your business in unimaginable ways. CamiLingual’s staff language training will improve workplace communication, boost employee confidence, and expand your global business opportunities. Depending on the industry, I design 5-10 week courses for staff language training geared towards your industry and giving them applicable language necessary to connect with a variety of clientele in a way that is dynamic and engaging. My favorite aspect of staff language training is how much fun language immersion can be and how it forces people out of their comfort zones, ultimately resulting in strengthened staff dynamics and interpersonal skills.",
-    highlights: [
-      "In person or online",
-      "courses catered to industry",
-      "Dynamic collaboration",
-      "Immersive learning",
-    ],
-    footnote: "Corporate Ready",
+    description: (
+      <>
+        <p>
+          Having your staff learn a new language can grow your business in unimaginable ways. CamiLingual’s staff
+          language training will improve workplace communication, boost employee confidence, and expand your global
+          business opportunities. Depending on the industry, I design 5-10 week courses for staff language training
+          geared towards your industry and giving them applicable language necessary to connect with a variety of
+          clientele in a way that is dynamic and engaging. My favorite aspect of staff language training is how much fun
+          language immersion can be and how it forces people out of their comfort zones, ultimately resulting in
+          strengthened staff dynamics and interpersonal skills.
+        </p>
+        <p>
+          Contact me for more information on courses and pricing! I look forward to inspiring your staff to grow and
+          learn in collaboration!
+        </p>
+      </>
+    ),
+    highlights: ["In person or online", "courses catered to industry", "Dynamic collaboration", "Immersive learning"],
     cta: { label: "Inquire Now", href: "#contact" },
     accent: "toffee",
   },
@@ -118,14 +167,10 @@ function CourseCard({ course }: { course: Course }) {
     <article className="embla__slide group flex w-full shrink-0 snap-start flex-col justify-between rounded-3xl border-2 border-line-strong bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl lg:w-[calc(50%-12px)] xl:w-[calc(33.333%-16px)] ">
       <div>
         <div className="mb-4 flex items-center justify-between">
-          <span
-            className={`rounded-full px-3 py-1 text-xs font-bold text-white whitespace-nowrap ${accent.badge}`}
-          >
+          <span className={`rounded-full px-3 py-1 text-xs font-bold text-white whitespace-nowrap ${accent.badge}`}>
             {course.tag}
           </span>
-          <span className={`text-xs font-bold ${accent.text}`}>
-            {course.meta}
-          </span>
+          <span className={`text-xs font-bold ${accent.text}`}>{course.meta}</span>
         </div>
         <div
           className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl transition-colors group-hover:text-white ${accent.iconBox}`}
@@ -137,26 +182,17 @@ function CourseCard({ course }: { course: Course }) {
         >
           {course.title}
         </h3>
-        <p className="mt-3 text-xs leading-relaxed text-ink/75 sm:text-sm">
-          {course.description}
-        </p>
+        <div className="mt-3 space-y-2 text-xs leading-relaxed text-ink/75 sm:text-sm">{course.description}</div>
         <ul className="mt-5 space-y-2 text-xs font-semibold text-ink/80">
           {course.highlights.map((item) => (
             <li key={item} className="flex items-center gap-2">
-              <Icon
-                name="check_circle"
-                filled
-                className={`text-base ${accent.text}`}
-              />
+              <Icon name="check_circle" filled className={`text-base ${accent.text}`} />
               {item}
             </li>
           ))}
         </ul>
       </div>
-      <div className="mt-6 flex items-center justify-between border-t border-skyline/30 pt-6">
-        <span className={`text-xs font-bold ${accent.text}`}>
-          {course.footnote}
-        </span>
+      <div className="mt-6 flex items-center justify-end border-t border-skyline/30 pt-6">
         <a
           href={course.cta.href}
           className={`inline-flex items-center gap-1 text-xs font-extrabold hover:underline ${accent.text}`}
@@ -175,29 +211,17 @@ export function Courses() {
   const scrollNext = () => emblaApi?.scrollNext();
 
   return (
-    <section
-      id="courses"
-      className="relative border-y border-line bg-sand py-20"
-    >
-      <div
-        className="relative embla__viewport mx-auto max-w-7xl px-6 overflow-hidden"
-        ref={emblaRef}
-      >
+    <section id="courses" className="relative border-y border-line bg-sand py-20">
+      <div className="relative embla__viewport mx-auto max-w-7xl px-6 overflow-hidden" ref={emblaRef}>
         <div className="embla__container flex justify-start gap-4 py-4">
           {courses.map((course) => (
             <CourseCard key={course.tag} course={course} />
           ))}
         </div>
-        <button
-          className="embla__prev absolute top-1/2 -translate-y-1/2 -left-0"
-          onClick={scrollPrev}
-        >
+        <button className="embla__prev absolute top-1/2 -translate-y-1/2 -left-0" onClick={scrollPrev}>
           <IoIosArrowDropleftCircle className="rounded-full text-[45px]" />
         </button>
-        <button
-          className="embla__prev absolute top-1/2 -translate-y-1/2 -right-0"
-          onClick={scrollNext}
-        >
+        <button className="embla__prev absolute top-1/2 -translate-y-1/2 -right-0" onClick={scrollNext}>
           <IoIosArrowDroprightCircle className="rounded-full text-[45px]" />
         </button>
       </div>

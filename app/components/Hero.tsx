@@ -15,7 +15,9 @@ export function Hero() {
           <div className="flex flex-col justify-center text-center xl:text-start xl:items-start gap-6 xl:col-span-7 xl:pb-24">
             <div className="hidden xl:inline-flex items-center gap-2 rounded-full border border-skyline/50 bg-skyline/20 px-3.5 py-1.5 text-ocean">
               <span className="h-2 w-2 animate-pulse rounded-full bg-ocean" />
-              <span className="text-xs font-extrabold uppercase tracking-wider">English &amp; Spanish Tutoring</span>
+              <span className="text-xs font-extrabold uppercase tracking-wider">
+                English &amp; Spanish Tutoring For All Ages
+              </span>
             </div>
 
             <h1 className="font-serif text-5xl leading-[1.08] font-extrabold tracking-tight text-ink sm:text-6xl lg:text-7xl">
@@ -43,7 +45,7 @@ export function Hero() {
                 href="#trial"
                 className="rounded-xl bg-toffee/95 px-7 py-3.5 text-base font-bold text-white shadow-md shadow-toffee/20 transition-all hover:scale-98 active:scale-95 active:bg-toffee/100"
               >
-                Book Free Trial
+                Contact
               </a>
             </div>
 
@@ -51,7 +53,6 @@ export function Hero() {
               <div className="flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-1.5 shadow-soft">
                 <Icon name="star" filled className="text-lg text-tangerine" />
                 <span className="font-bold text-ink">4.9/5 Rating</span>
-                <span>(80+ students)</span>
               </div>
               <div className="flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-1.5 shadow-soft">
                 <Icon name="verified" filled className="text-lg text-ocean" />
@@ -64,7 +65,7 @@ export function Hero() {
             <div className="relative items-center w-full h-full max-w-xl z-2">
               <div className="absolute hidden xl:flex top-2 xl:-top-40 right-7 z-20  rotate-6 items-center gap-2 rounded-2xl border border-line bg-white px-4 py-2 shadow-float transition-transform hover:rotate-8">
                 <span className="h-2.5 w-2.5 rounded-full bg-toffee" />
-                <span className=" text-xs font-extrabold text-ink">Bilingual Native Coach</span>
+                <span className=" text-xs font-extrabold text-ink">Bilingual Native Educator</span>
               </div>
 
               <figure

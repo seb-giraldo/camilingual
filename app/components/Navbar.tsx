@@ -17,11 +17,7 @@ export function Navbar() {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
         <Link href="/" className="group flex items-center gap-3">
           <figure className="flex w-40">
-            <img
-              className="w-full h-full"
-              src="logo.png"
-              alt="CamiLingual Logo"
-            />
+            <img className="w-full h-full" src="logo.png" alt="CamiLingual Logo" />
           </figure>
         </Link>
 
@@ -39,7 +35,7 @@ export function Navbar() {
         </nav>
 
         <a
-          href="#contact"
+          href="/contact"
           className="inline-flex items-center justify-center rounded-xl bg-toffee px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
         >
           Contact
