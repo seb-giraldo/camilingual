@@ -35,8 +35,8 @@ export function Footer() {
   return (
     <footer id="contact" className="border-t border-ink/7 bg-cream brightness-96.5 pt-16 pb-12 font-serif text-ink">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="grid grid-cols-1 gap-10 border-b border-ink/10 pb-12 md:grid-cols-2 lg:grid-cols-5">
-          <div className="flex flex-col gap-4 lg:col-span-2">
+        <div className="grid grid-flow-col grid-cols-2 grid-rows-[auto_auto] gap-x-6 gap-y-10 border-b border-ink/10 pb-12 md:grid-flow-row md:grid-rows-none md:gap-10 lg:grid-cols-5">
+          <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
             <Link href="/" className="flex items-center gap-3">
               <figure>
                 <img src="/logo.png" alt="CamiLingual" className="h-10" />
@@ -59,7 +59,7 @@ export function Footer() {
               </p>
               <p className="flex items-center gap-2">
                 <Icon name="mail" className="text-base text-skyline" />
-                <a href="mailto:camilingualbiz@gmail.com" className="transition-colors hover:text-skyline">
+                <a href="mailto:camilingualbiz@gmail.com" className="min-w-0 break-all transition-colors hover:text-skyline">
                   camilingualbiz@gmail.com
                 </a>
               </p>
@@ -67,7 +67,7 @@ export function Footer() {
           </div>
 
           {linkGroups.map((group, i) => (
-            <div key={group.title} className="flex flex-col gap-3">
+            <div key={group.title} className="flex min-w-0 flex-col gap-3">
               <span className="text-xs font-bold uppercase tracking-wider text-skyline">{group.title}</span>
               <ul className="space-y-2 text-xs text-ink/70">
                 {group.links.map((link) => (
