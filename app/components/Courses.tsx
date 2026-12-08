@@ -212,6 +212,10 @@ export function Courses() {
 
   return (
     <section id="courses" className="relative border-y border-line bg-sand py-20">
+      <div className="mx-auto mb-12 max-w-2xl px-6 text-center">
+        <h2 className="font-serif text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Course Offerings</h2>
+        <p className="mt-2 text-base text-ink/70">Courses are offered in various formats:</p>
+      </div>
       <div className="relative embla__viewport mx-auto max-w-7xl px-6 overflow-hidden" ref={emblaRef}>
         <div className="embla__container flex justify-start gap-4 py-4">
           {courses.map((course) => (

@@ -12,7 +12,7 @@ export function Hero() {
 
       <div className="relative z-10 justify-center flex mx-auto max-w-7xl px-6 h-full items-center">
         <div className="flex flex-col-reverse xl:flex-row xl:items-center justify-center gap-4 xl:gap-12 h-fit">
-          <div className="flex flex-col justify-center text-center xl:text-start xl:items-start gap-6 xl:col-span-7 xl:pb-24">
+          <div className="flex flex-col justify-center text-center xl:text-start xl:items-start gap-6 xl:col-span-7">
             <div className="hidden xl:inline-flex items-center gap-2 rounded-full border border-skyline/50 bg-skyline/20 px-3.5 py-1.5 text-ocean">
               <span className="h-2 w-2 animate-pulse rounded-full bg-ocean" />
               <span className="text-xs font-extrabold uppercase tracking-wider">
@@ -63,13 +63,8 @@ export function Hero() {
 
           <div id="about" className="relative flex justify-center items-center h-full lg:col-span-5 lg:justify-end">
             <div className="relative items-center w-full h-full max-w-xl z-2">
-              <div className="absolute hidden xl:flex top-2 xl:-top-40 right-7 z-20  rotate-6 items-center gap-2 rounded-2xl border border-line bg-white px-4 py-2 shadow-float transition-transform hover:rotate-8">
-                <span className="h-2.5 w-2.5 rounded-full bg-toffee" />
-                <span className=" text-xs font-extrabold text-ink">Bilingual Native Educator</span>
-              </div>
-
               <figure
-                className="flex mx-auto w-50 xl:w-80 sm:w-70 z-0 xl:absolute xl:left-1/2 xl:-translate-x-1/2 xl:-top-41"
+                className="flex mx-auto w-60 xl:w-72 sm:w-70 z-0 xl:absolute xl:left-1/2 xl:-translate-x-1/2 xl:-top-34"
                 style={{
                   background: "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.7) 0%, rgba(250,247,242,0) 70%)",
                   maskImage: headshotMask,
@@ -78,7 +73,7 @@ export function Hero() {
               >
                 <img src="headshot.jpg" alt="Headshot" className="h-full w-full rounded-full" />
               </figure>
-              <div className="absolute xl:relative flex w-full items-center justify-center pt-8 pb-8 top-19.5 sm:top-34 xl:top-0">
+              <div className="absolute flex w-full items-center justify-center pt-8 pb-8 top-19.5 sm:top-34 xl:top-1">
                 <div className="relative flex w-full flex-col items-center justify-center p-6 text-center">
                   <h3 className="font-serif text-sm sm:text-[20px] font-bold text-sand/100 z-2">Camila Giraldo</h3>
                   <p className="sm:mt-0.5 text-xs sm:text-sm font-semibold text-sand/90 z-2">
@@ -87,7 +82,7 @@ export function Hero() {
                 </div>
               </div>
 
-              <div className=" hidden xl:block relative -z-1 mx-2 -mt-10 rounded-2xl border border-line bg-white/95 p-4 shadow-panel backdrop-blur-md transition-all hover:shadow-2xl lg:-mt-12">
+              <div className=" hidden xl:block relative -z-1 mx-2 rounded-2xl border border-line bg-white/95 p-4 shadow-panel backdrop-blur-md transition-all hover:shadow-2xl translate-y-28">
                 <div className="mb-2 flex items-center justify-between">
                   <h4 className="flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-ocean">
                     <Icon name="psychology" className="text-base" />
@@ -97,7 +92,7 @@ export function Hero() {
                     Lead Educator
                   </span>
                 </div>
-                <div className="text-xs leading-relaxed text-ink/80 sm:text-sm">
+                <div className="text-[12px] leading-relaxed text-ink/80 ">
                   Hello! I'm
                   <strong className="text-toffee/80"> Camila Giraldo,</strong> a bilingual tutor with 10+ years of
                   teaching experience and TEFL certification. As the proud daughter of Colombian immigrants, I bring

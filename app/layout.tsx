@@ -36,6 +36,7 @@ const iconNames = [
   "location_on",
   "lock",
   "mail",
+  "map",
   "menu_book",
   "person",
   "person_pin",
@@ -60,7 +61,7 @@ const iconNames = [
 const iconFontHref = `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=${iconNames}&display=block`;
 
 export const metadata: Metadata = {
-  title: "CamiLingual | toffee for All Ages",
+  title: "CamiLingual | English and Spanish Tutoring for All Ages",
   description:
     "Private and group English and Spanish tutoring for all ages, CEFR levels A1–C2, plus staff language training for professionals.",
 };
