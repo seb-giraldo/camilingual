@@ -5,8 +5,8 @@ import { useState } from "react";
 import { RxHamburgerMenu } from "react-icons/rx";
 
 const navLinks = [
-  { href: "courses", label: "Courses" },
-  { href: "#testimonials", label: "Reviews" },
+  { href: "/courses", label: "Courses" },
+  { href: "/#testimonials", label: "Reviews" },
   { href: "/about", label: "About Cami" },
   {
     href: "https://substack.com/@camilingual",
@@ -32,16 +32,23 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-8 text-base font-semibold text-ink/80 md:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target={link.target}
-              className="py-1 transition-colors hover:text-ocean"
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) =>
+            link.target ? (
+              <a
+                key={link.href}
+                href={link.href}
+                target={link.target}
+                rel="noopener noreferrer"
+                className="py-1 transition-colors hover:text-ocean"
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link key={link.href} href={link.href} className="py-1 transition-colors hover:text-ocean">
+                {link.label}
+              </Link>
+            ),
+          )}
         </nav>
 
         <RxHamburgerMenu
@@ -71,7 +78,7 @@ export function Navbar() {
                   className="cursor-pointer text-ink/80 transition-colors duration-100 hover:text-toffee/80"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <Link href="/reviews">Reviews</Link>
+                  <Link href="/#testimonials">Reviews</Link>
                 </li>
                 <li
                   className="cursor-pointer text-ink/80 transition-colors duration-100 hover:text-toffee/80"
@@ -83,18 +90,20 @@ export function Navbar() {
                   className="cursor-pointer text-ink/80 transition-colors duration-100 hover:text-toffee/80"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <Link href="/substack">Substack</Link>
+                  <a href="https://substack.com/@camilingual" target="_blank" rel="noopener noreferrer">
+                    Substack
+                  </a>
                 </li>
               </ul>
             </div>
           </div>
         )}
-        <a
+        <Link
           href="/contact"
           className="hidden md:flex items-center justify-center rounded-xl bg-toffee px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
         >
           Contact
-        </a>
+        </Link>
       </div>
     </header>
   );

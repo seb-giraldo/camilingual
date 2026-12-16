@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function CallToAction() {
   return (
     <div
@@ -14,12 +16,12 @@ export function CallToAction() {
         </p>
       </div>
       <div className="flex items-center">
-        <a
+        <Link
           href="/contact"
           className="rounded-xl bg-toffee px-7 py-3.5 text-sm font-extrabold text-white shadow-lg transition-transform hover:-translate-y-0.5"
         >
           Contact Cami
-        </a>
+        </Link>
       </div>
     </div>
   );

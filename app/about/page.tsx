@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Advantages } from "../components/Advantages";
-import { Icon } from "../components/Icon";
+import { MdOutlineAutoStories, MdOutlineCalendarMonth, MdOutlineForum, MdOutlineMenuBook, MdOutlinePublic, MdOutlineTranslate, MdOutlineTune, MdOutlineVerified } from "react-icons/md";
 import { CallToAction } from "../components/CallToAction";
 
 export const metadata: Metadata = {
@@ -11,25 +11,25 @@ export const metadata: Metadata = {
 };
 
 const credentials = [
-  { icon: "translate", label: "Native Bilingual (EN / ES)", className: "bg-tangerine/15 text-toffee" },
-  { icon: "verified", label: "DELE & TEFL Certified", className: "bg-ocean/15 text-ocean" },
+  { icon: MdOutlineTranslate, label: "Native Bilingual (EN / ES)", className: "bg-tangerine/15 text-toffee" },
+  { icon: MdOutlineVerified, label: "DELE & TEFL Certified", className: "bg-ocean/15 text-ocean" },
 ];
 
 const pillars = [
   {
-    icon: "forum",
+    icon: MdOutlineForum,
     title: "Organic Immersion",
     body: "Real-life conversational context over rote memorization, letting speech patterns form intuitively.",
     iconClass: "bg-tangerine/15 text-toffee",
   },
   {
-    icon: "public",
+    icon: MdOutlinePublic,
     title: "Cultural Context",
     body: "Colloquialisms, regional nuance, and cultural etiquette to feel at home in any native setting.",
     iconClass: "bg-ocean/15 text-ocean",
   },
   {
-    icon: "tune",
+    icon: MdOutlineTune,
     title: "Tailored Pacing",
     body: "Adaptive roadmaps synchronized to individual CEFR levels, personal goals, and cognitive styles.",
     iconClass: "bg-skyline/20 text-ocean",
@@ -86,7 +86,7 @@ export default function About() {
                     key={c.label}
                     className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${c.className}`}
                   >
-                    <Icon name={c.icon} className="text-sm" />
+                    <c.icon className="text-sm" />
                     {c.label}
                   </span>
                 ))}
@@ -94,17 +94,17 @@ export default function About() {
             </div>
             <div className="flex items-center gap-4 pt-1 justify-center">
               <Link
-                href="/#trial"
+                href="/contact#inquiry"
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-toffee/95 px-6 py-3 text-sm font-bold text-white shadow-md shadow-toffee/20 transition-all hover:scale-98 active:scale-95 active:bg-toffee"
               >
-                <Icon name="calendar_month" className="text-lg" />
+                <MdOutlineCalendarMonth className="text-lg" />
                 <span>Contact Cami</span>
               </Link>
               <Link
                 href="/#courses"
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-ocean/95 px-6 py-3 text-sm font-bold text-white shadow-md shadow-ocean/20 transition-all hover:scale-98 active:scale-95 active:bg-ocean"
               >
-                <Icon name="menu_book" className="text-lg" />
+                <MdOutlineMenuBook className="text-lg" />
                 <span>Explore Courses</span>
               </Link>
             </div>
@@ -113,7 +113,7 @@ export default function About() {
           <div className="flex flex-col gap-6 lg:col-span-7">
             <div className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-6 shadow-card md:p-10">
               <h3 className="font-serif text-2xl leading-tight font-bold text-ink sm:text-3xl">
-                <Icon name="auto_stories" className="text-4xl" />
+                <MdOutlineAutoStories className="inline align-middle text-4xl" />
                 &nbsp;About Camila
               </h3>
 
@@ -146,7 +146,7 @@ export default function About() {
                     className="flex flex-col gap-1.5 rounded-xl border border-line bg-white p-4 shadow-soft transition-transform duration-200 hover:-translate-y-1"
                   >
                     <div className={`mb-1 flex h-10 w-10 items-center justify-center rounded-lg ${p.iconClass}`}>
-                      <Icon name={p.icon} className="text-[22px]" />
+                      <p.icon className="text-[22px]" />
                     </div>
                     <h4 className="text-lg font-semibold text-ink">{p.title}</h4>
                     <p className="text-sm leading-snug text-ink/70">{p.body}</p>

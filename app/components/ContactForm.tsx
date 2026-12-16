@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Icon } from "./Icon";
+import { MdCheckCircle, MdOutlineCall, MdOutlineExpandMore, MdOutlineSend } from "react-icons/md";
 
 export const CONTACT_EMAIL = "camilingualbiz@gmail.com";
 
@@ -83,7 +83,7 @@ export function ContactForm() {
         </label>
         <div className="relative">
           <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-ink/50">
-            <Icon name="call" className="text-lg" />
+            <MdOutlineCall className="text-lg" />
           </span>
           <input className={`${fieldClass} pl-11`} id="phone" name="phone" placeholder="+1 (555) 000-0000" type="tel" />
         </div>
@@ -134,7 +134,7 @@ export function ContactForm() {
             ))}
           </select>
           <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-ink/50">
-            <Icon name="expand_more" className="text-xl" />
+            <MdOutlineExpandMore className="text-xl" />
           </span>
         </div>
       </div>
@@ -172,7 +172,7 @@ export function ContactForm() {
 
       {opened && (
         <div className="flex items-start gap-2 rounded-lg bg-ocean/10 p-4 text-ink" role="status">
-          <Icon name="check_circle" filled className="text-xl text-ocean" />
+          <MdCheckCircle className="text-xl text-ocean" />
           <span className="text-sm font-semibold">
             Your email app should now be open with your message ready to send. If it didn’t open, email{" "}
             <a className="text-ocean underline" href={`mailto:${CONTACT_EMAIL}`}>
@@ -189,7 +189,7 @@ export function ContactForm() {
           type="submit"
         >
           <span>Send Message</span>
-          <Icon name="send" className="text-lg" />
+          <MdOutlineSend className="text-lg" />
         </button>
       </div>
     </form>

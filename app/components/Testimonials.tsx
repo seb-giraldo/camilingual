@@ -2,9 +2,11 @@
 
 import useEmblaCarousel from "embla-carousel-react";
 import AutoScroll from "embla-carousel-auto-scroll";
-import { Icon } from "./Icon";
 import { CallToAction } from "./CallToAction";
-import { IoIosArrowDropleftCircle, IoIosArrowDroprightCircle } from "react-icons/io";
+import {
+  IoIosArrowDropleftCircle,
+  IoIosArrowDroprightCircle,
+} from "react-icons/io";
 import { useEffect, useCallback } from "react";
 
 type Testimonial = {
@@ -28,39 +30,37 @@ const testimonials: Testimonial[] = [
     roleClass: "text-ocean",
   },
   {
-    quote: "Camila es una profesora muy paciente y siempre me da materiales extras para asistir mi aprendizaje! ",
+    quote:
+      "Camila es una profesora muy paciente y siempre me da materiales extras para asistir mi aprendizaje! ",
     name: "Mackenzie",
     initials: "SJ",
     role: "Spanish Learner • Healthcare Staff",
     avatarClass: "bg-tangerine/20 text-tangerine border-tangerine/30",
     roleClass: "text-toffee",
   },
-  {
-    quote:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Mauris vulputate justo vitae eros scelerisque, nec tincidunt sem eleifend. Phasellus euismod magna vel purus tincidunt fermentum. Proin interdum justo et mi ultrices, vitae sollicitudin turpis hendrerit.",
-    name: "Abraham",
-    initials: "DC",
-    role: "[Profession Placeholder]",
-    avatarClass: "bg-ocean/20 text-ocean border-ocean/30",
-    roleClass: "text-ocean",
-  },
+  // {
+  //   quote:
+  //     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Mauris vulputate justo vitae eros scelerisque, nec tincidunt sem eleifend. Phasellus euismod magna vel purus tincidunt fermentum. Proin interdum justo et mi ultrices, vitae sollicitudin turpis hendrerit.",
+  //   name: "Abraham",
+  //   initials: "DC",
+  //   role: "[Profession Placeholder]",
+  //   avatarClass: "bg-ocean/20 text-ocean border-ocean/30",
+  //   roleClass: "text-ocean",
+  // },
   {
     quote:
       "I am getting a lot closer to my language goals thanks to Camila’s help and can communicate much better in my daily life! Definitely recommend her as a teacher!",
     name: "Mateo",
     initials: "DC",
-    role: "[Profession Placeholder]",
+    role: "Spanish Learner • Videographer",
     avatarClass: "bg-tangerine/20 text-tangerine border-tangerine/30",
     roleClass: "text-toffee",
   },
 ];
 
-// Embla disables looping when there are too few slides for the visible count.
-const loopSlides = [...testimonials, ...testimonials];
-
 export function Testimonials() {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [
-    AutoScroll({ playOnInit: true, stopOnInteraction: true, speed: 0.35 }),
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false }, [
+    AutoScroll({ playOnInit: false, stopOnInteraction: true, speed: 0.35 }),
   ]);
 
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
@@ -73,28 +73,22 @@ export function Testimonials() {
           <h2 className="font-serif text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
             Student Testimonials
           </h2>
-          <p className="mt-2 text-base text-ink/70">See what Camilingual graduates have to say:</p>
+          <p className="mt-2 text-base text-ink/70">
+            See what Camilingual graduates have to say:
+          </p>
         </div>
 
-        <div className="relative">
+        {/* Width = N cards × 350px + (N − 1) × 1rem gutters, so each card caps at 350px and the row stays centered. */}
+        <div className="relative mx-auto max-w-[350px] md:max-w-[716px] lg:max-w-[1082px]">
           <div className="embla__viewport py-4 overflow-hidden" ref={emblaRef}>
             <div className="embla__container -ml-4 flex">
-              {loopSlides.map((t, i) => (
+              {testimonials.map((t) => (
                 <div
-                  key={`${t.name}-${i}`}
-                  className="embla__slide min-w-0 shrink-0 grow-0 basis-full pl-4 md:basis-1/2 lg:basis-1/3 xl:basis-1/4"
+                  key={t.name}
+                  className="embla__slide min-w-0 shrink-0 grow-0 basis-full pl-4 md:basis-1/2 lg:basis-1/3"
                 >
                   <figure className="flex h-full flex-col justify-between rounded-3xl border border-line bg-white p-8 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                     <div>
-                      <div
-                        className="mb-4 flex items-center gap-1 text-tangerine"
-                        role="img"
-                        aria-label="5 out of 5 stars"
-                      >
-                        {Array.from({ length: 5 }, (_, i) => (
-                          <Icon key={i} name="star" filled className="text-lg" />
-                        ))}
-                      </div>
                       <blockquote className="font-serif text-sm leading-relaxed text-ink/80 italic">
                         “{t.quote}”
                       </blockquote>
@@ -106,8 +100,12 @@ export function Testimonials() {
                         {t.initials}
                       </div>
                       <div className="flex flex-col">
-                        <span className="text-sm font-bold text-ink">{t.name}</span>
-                        <span className={`text-xs font-medium ${t.roleClass}`}>{t.role}</span>
+                        <span className="text-sm font-bold text-ink">
+                          {t.name}
+                        </span>
+                        <span className={`text-xs font-medium ${t.roleClass}`}>
+                          {t.role}
+                        </span>
                       </div>
                     </figcaption>
                   </figure>
@@ -115,10 +113,16 @@ export function Testimonials() {
               ))}
             </div>
           </div>
-          <button className="embla__prev absolute top-1/2 -translate-y-1/2 -left-6 xl:hidden" onClick={scrollPrev}>
+          <button
+            className="embla__prev absolute top-1/2 -translate-y-1/2 -left-6 xl:hidden"
+            onClick={scrollPrev}
+          >
             <IoIosArrowDropleftCircle className="rounded-full text-[45px]" />
           </button>
-          <button className="embla__next absolute top-1/2 -translate-y-1/2 -right-6 xl:hidden" onClick={scrollNext}>
+          <button
+            className="embla__next absolute top-1/2 -translate-y-1/2 -right-6 xl:hidden"
+            onClick={scrollNext}
+          >
             <IoIosArrowDroprightCircle className="rounded-full text-[45px]" />
           </button>
         </div>
