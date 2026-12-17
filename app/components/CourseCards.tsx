@@ -1,21 +1,15 @@
 "use client";
 
-import {
-  Suspense,
-  useEffect,
-  useRef,
-  type ReactNode,
-} from "react";
+import { Suspense, useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import autoAnimate from "@formkit/auto-animate";
 import type { IconType } from "react-icons";
 import {
   MdOutlineArrowForward,
-  MdOutlineBusinessCenter,
   MdOutlineCheckCircle,
   MdOutlineGroups,
   MdOutlinePerson,
-  MdOutlineTranslate,
 } from "react-icons/md";
 
 type Accent = "ocean" | "tangerine" | "toffee";
@@ -75,14 +69,11 @@ type Offering = {
   /** Opening line, always visible. */
   description: string;
   highlights: string[];
-  footnote: string;
   accent: Accent;
   cta: string;
   /** Shown only while the card is expanded. */
   details: {
     sections: { title: string; body: ReactNode }[];
-    /** Sits beside the button at the bottom of the expanded card. */
-    ctaNote?: string;
   };
 };
 
@@ -108,7 +99,6 @@ const offerings: Offering[] = [
     description:
       "Knowing English can be a great tool for your personal growth!",
     highlights: privateHighlights,
-    footnote: "Tailored Pace",
     accent: "ocean",
     cta: "Inquire Now",
     details: {
@@ -142,12 +132,11 @@ const offerings: Offering[] = [
     slug: "spanish",
     tag: "1-on-1 Español",
     meta: "A1 – C2",
-    icon: MdOutlineTranslate,
+    icon: MdOutlinePerson,
     title: "Private Spanish tutoring for all ages, CEFR Levels A1-C2",
     description:
       "Learning Spanish can open doors for you that you may have never imagined!",
     highlights: privateHighlights,
-    footnote: "Full Immersion",
     accent: "tangerine",
     cta: "Inquire Now",
     details: {
@@ -203,7 +192,6 @@ const offerings: Offering[] = [
       "Tailored to your level of language acquisition",
       "Groups can be your family and friends!",
     ],
-    footnote: "Community Powered",
     accent: "ocean",
     cta: "Inquire Now",
     details: {
@@ -263,15 +251,13 @@ const offerings: Offering[] = [
           ),
         },
       ],
-      ctaNote:
-        "Join our waitlist for the level or group that suits you best! If you have your own group that you would like to start learning with that is not a work group, please fill out an inquiry form telling me a bit about you and I will reach out promptly to update you on our group availability status.",
     },
   },
   {
     slug: "staff",
     tag: "Staff Tutoring",
     meta: "5–10 Week Courses",
-    icon: MdOutlineBusinessCenter,
+    icon: MdOutlineGroups,
     title: "Staff language training for a variety of professions",
     description:
       "Having your staff learn a new language can grow your business in unimaginable ways.",
@@ -281,7 +267,6 @@ const offerings: Offering[] = [
       "Dynamic collaboration",
       "Immersive learning",
     ],
-    footnote: "Corporate Ready",
     accent: "toffee",
     cta: "Inquire Now",
     details: {
@@ -319,27 +304,20 @@ const offerings: Offering[] = [
           ),
         },
       ],
-      ctaNote:
-        "Contact me for more information on courses and pricing! I look forward to inspiring your staff to grow and learn in collaboration!",
     },
   },
 ];
 
-const isCourseSlug = (value: string | null): value is CourseSlug =>
-  offerings.some((o) => o.slug === value);
-
-/** Link to the courses page with one course already expanded. */
+/** Link to the courses page with one course already open. */
 export const courseHref = (slug: CourseSlug) => `/courses?course=${slug}`;
 
 /**
- * The URL decides which course is open (?course=english): clicking a card updates the URL,
- * and links, back/forward or a pasted URL update the cards.
- * Reading the URL needs a Suspense boundary so the rest of the page can still be
- * prerendered; until the URL is read, the cards show with none expanded.
+ * The URL decides which course is open (?course=english), so cards can be linked to.
+ * Reading the URL needs a Suspense boundary; until it is read, every card shows closed.
  */
 export function CourseCards() {
   return (
-    <Suspense fallback={<CourseGrid expanded={null} />}>
+    <Suspense fallback={<CourseGrid openSlug={null} />}>
       <CourseGridFromUrl />
     </Suspense>
   );
@@ -347,198 +325,161 @@ export function CourseCards() {
 
 function CourseGridFromUrl() {
   const course = useSearchParams().get("course");
-  return <CourseGrid expanded={isCourseSlug(course) ? course : null} />;
+  const open = offerings.find((o) => o.slug === course);
+  return <CourseGrid openSlug={open?.slug ?? null} />;
 }
 
-/**
- * Opens a course by rewriting the URL. Next.js picks up the change and re-renders the cards.
- * replaceState (not pushState) so opening cards doesn't fill up the back button's history.
- */
+/** Next.js picks up the URL change and re-renders the cards. */
 function setCourseInUrl(slug: CourseSlug | null) {
-  const url = new URL(window.location.href);
-  if (slug) url.searchParams.set("course", slug);
-  else url.searchParams.delete("course");
-  window.history.replaceState(null, "", url);
+  window.history.replaceState(null, "", slug ? courseHref(slug) : "/courses");
 }
 
-/**
- * Scrolls so the top of the grid (where the expanded card always sits) is just below
- * the sticky navbar. Returns a cleanup function.
- */
-function scrollToGrid(grid: HTMLElement) {
-  const root = document.documentElement;
-  // Stop the browser's scroll anchoring from shifting the page while we scroll.
-  root.style.setProperty("overflow-anchor", "none");
-  const restoreAnchoring = () => root.style.removeProperty("overflow-anchor");
-  const headerHeight =
-    document.querySelector("header")?.getBoundingClientRect().height ?? 0;
-  const top =
-    grid.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-  window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
-  // Turn anchoring back on once the scroll is done (or after 1s if scrollend never fires).
-  window.addEventListener("scrollend", restoreAnchoring, { once: true });
-  const fallback = window.setTimeout(restoreAnchoring, 1000);
-  return () => {
-    window.removeEventListener("scrollend", restoreAnchoring);
-    window.clearTimeout(fallback);
-    restoreAnchoring();
-  };
-}
-
-function CourseGrid({ expanded }: { expanded: CourseSlug | null }) {
+function CourseGrid({ openSlug }: { openSlug: CourseSlug | null }) {
   const gridRef = useRef<HTMLElement>(null);
 
-  const toggle = (slug: CourseSlug) => {
-    if (expanded !== slug) {
-      // Opening a card moves it to the top of the grid. Without this, the browser's scroll
-      // anchoring shifts the page to keep the old view steady and fights our scroll below.
-      document.documentElement.style.setProperty("overflow-anchor", "none");
-    }
-    setCourseInUrl(expanded === slug ? null : slug);
-  };
-
-  // Whenever a course opens (clicked, or already open on arrival from a link), scroll to it.
-  // Waits a frame: Next.js finishes its URL update (and, on arrival, its scroll to the top of
-  // the page) in the same task, and that would cancel a smooth scroll started any earlier.
+  // The open card moves to the top of the grid, so scroll there to keep it in view.
+  // The timeout lets Next.js finish its URL update first, which would cancel the scroll.
   useEffect(() => {
-    if (!expanded) return;
-    let cleanup: (() => void) | undefined;
-    const timer = window.setTimeout(() => {
-      if (gridRef.current) cleanup = scrollToGrid(gridRef.current);
-    });
-    return () => {
-      window.clearTimeout(timer);
-      cleanup?.();
-    };
-  }, [expanded]);
+    if (!openSlug) return;
+    const timer = window.setTimeout(() => gridRef.current?.scrollIntoView());
+    return () => window.clearTimeout(timer);
+  }, [openSlug]);
 
   return (
     <section
       ref={gridRef}
-      className={`mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 ${expanded ? "lg:grid-cols-3" : "xl:grid-cols-4"}`}
+      className={`mt-10 grid scroll-mt-4 grid-cols-1 gap-6 sm:grid-cols-2 ${openSlug ? "lg:grid-cols-3" : "xl:grid-cols-4"}`}
     >
-      {offerings.map((o, i) => {
-        const accent = accents[o.accent];
-        const isOpen = expanded === o.slug;
-        const detailsId = `course-details-${i}`;
-
-        return (
-          <article
-            key={o.tag}
-            onClick={() => toggle(o.slug)}
-            className={`flex cursor-pointer flex-col justify-between rounded-xl border border-t-4 border-line bg-white p-5 shadow-card transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-float ${accent.top} ${
-              isOpen
-                ? "order-first col-span-full motion-safe:animate-card-expand"
-                : expanded
-                  ? "order-last"
-                  : ""
-            }`}
-          >
-            <div>
-              <div className="mb-4 flex items-start justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className={`rounded-full px-3 py-1 text-xs font-bold whitespace-nowrap ${accent.tag}`}
-                  >
-                    {o.tag}
-                  </span>
-                  {o.meta && (
-                    <span className="rounded-full bg-sand px-3 py-1 text-xs font-bold whitespace-nowrap text-ink/70">
-                      {o.meta}
-                    </span>
-                  )}
-                </div>
-                <div
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${accent.iconBox}`}
-                >
-                  <o.icon className="text-2xl" />
-                </div>
-              </div>
-
-              {/* The heading's button gives keyboard and screen-reader users the same toggle as clicking the card. */}
-              <h2 className="mb-2 font-serif text-xl leading-snug font-bold text-ink">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={detailsId}
-                  className="cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ocean"
-                >
-                  {o.title}
-                </button>
-              </h2>
-              <p className="mb-4 text-sm leading-relaxed text-ink/70">
-                {o.description}
-              </p>
-              <ul className="mb-6 space-y-2">
-                {o.highlights.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2 text-sm text-ink"
-                  >
-                    <MdOutlineCheckCircle
-                      className={`mt-0.5 shrink-0 text-lg ${accent.check}`}
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div
-                id={detailsId}
-                hidden={!isOpen}
-                className="mt-4 space-y-6 border-t border-line pt-6 motion-safe:animate-details-reveal"
-              >
-                <div
-                  className={`grid grid-cols-1 gap-6 ${sectionCols[o.details.sections.length]}`}
-                >
-                  {o.details.sections.map((s) => (
-                    <div key={s.title}>
-                      <h3 className="mb-1 text-lg font-semibold text-ink">
-                        {s.title}
-                      </h3>
-                      <div className="space-y-2 text-sm leading-relaxed text-ink/70">
-                        {s.body}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className="flex flex-col items-start justify-between gap-4 rounded-lg bg-sand p-4 sm:flex-row sm:items-center">
-                  {o.details.ctaNote && (
-                    <p className="max-w-3xl text-sm text-ink/80">
-                      {o.details.ctaNote}
-                    </p>
-                  )}
-                  <Link
-                    href={CTA_HREF}
-                    onClick={(e) => e.stopPropagation()}
-                    className={`inline-flex shrink-0 items-center justify-center rounded-lg px-5 py-2.5 text-sm font-bold text-white transition-colors ${accent.button}`}
-                  >
-                    {o.cta}
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {!isOpen && (
-              <div className="flex items-center justify-between gap-2 border-t border-line pt-4">
-                <span className="text-xs font-bold text-ink/60">
-                  {o.footnote}
-                </span>
-                <Link
-                  href={CTA_HREF}
-                  onClick={(e) => e.stopPropagation()}
-                  className={`inline-flex items-center gap-1 text-sm font-extrabold whitespace-nowrap hover:underline ${accent.link}`}
-                >
-                  {o.cta} <MdOutlineArrowForward className="text-base" />
-                </Link>
-              </div>
-            )}
-          </article>
-        );
-      })}
+      {offerings.map((o) => (
+        <OfferingCard
+          key={o.slug}
+          offering={o}
+          isOpen={openSlug === o.slug}
+          onToggle={() => setCourseInUrl(openSlug === o.slug ? null : o.slug)}
+        />
+      ))}
     </section>
+  );
+}
+
+function OfferingCard({
+  offering: o,
+  isOpen,
+  onToggle,
+}: {
+  offering: Offering;
+  isOpen: boolean;
+  onToggle: () => void;
+}) {
+  // Animates the card whenever one of its direct children is added or removed, so the
+  // details and footer below must be rendered conditionally rather than hidden with CSS.
+  // (The package's useAutoAnimate hook stops working under StrictMode in `next dev`.)
+  const cardRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!cardRef.current) return;
+    // No fade-out for removed content: during it, auto-animate scrolls the page itself,
+    // which fights the scroll to the open card.
+    const controller = autoAnimate(cardRef.current, {
+      animations: { remove: false },
+    });
+    return () => controller.destroy?.();
+  }, []);
+
+  const accent = accents[o.accent];
+  const detailsId = `course-details-${o.slug}`;
+
+  return (
+    <article
+      ref={cardRef}
+      onClick={onToggle}
+      className={`flex cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-t-4 border-line bg-white p-5 shadow-card transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-float ${accent.top} ${isOpen ? "z-10 order-first col-span-full" : ""}`}
+    >
+      <div>
+        <div className="mb-4 flex items-start justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className={`rounded-full px-3 py-1 text-xs font-bold whitespace-nowrap ${accent.tag}`}
+            >
+              {o.tag}
+            </span>
+            {o.meta && (
+              <span className="rounded-full bg-sand px-3 py-1 text-xs font-bold whitespace-nowrap text-ink/70">
+                {o.meta}
+              </span>
+            )}
+          </div>
+          <div
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${accent.iconBox}`}
+          >
+            <o.icon className="text-2xl" />
+          </div>
+        </div>
+
+        {/* The heading's button gives keyboard and screen-reader users the same toggle as clicking the card. */}
+        <h2 className="mb-2 font-serif text-xl leading-snug font-bold text-ink">
+          <button
+            type="button"
+            aria-expanded={isOpen}
+            aria-controls={isOpen ? detailsId : undefined}
+            className="cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ocean"
+          >
+            {o.title}
+          </button>
+        </h2>
+        <p className="mb-4 text-sm leading-relaxed text-ink/70">
+          {o.description}
+        </p>
+        <ul className="mb-6 space-y-2">
+          {o.highlights.map((item) => (
+            <li key={item} className="flex items-start gap-2 text-sm text-ink">
+              <MdOutlineCheckCircle
+                className={`mt-0.5 shrink-0 text-lg ${accent.check}`}
+              />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {isOpen && (
+        <div id={detailsId} className="space-y-6 border-t border-line pt-6">
+          <div
+            className={`grid grid-cols-1 gap-6 ${sectionCols[o.details.sections.length]}`}
+          >
+            {o.details.sections.map((s) => (
+              <div key={s.title}>
+                <h3 className="mb-1 text-lg font-semibold text-ink">
+                  {s.title}
+                </h3>
+                <div className="space-y-2 text-sm leading-relaxed text-ink/70">
+                  {s.body}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="flex justify-end rounded-lg bg-sand p-4">
+            <Link
+              href={CTA_HREF}
+              onClick={(e) => e.stopPropagation()}
+              className={`inline-flex shrink-0 items-center justify-center rounded-lg px-5 py-2.5 text-sm font-bold text-white transition-colors ${accent.button}`}
+            >
+              {o.cta}
+            </Link>
+          </div>
+        </div>
+      )}
+
+      {!isOpen && (
+        <div className="flex justify-end border-t border-line pt-4">
+          <Link
+            href={CTA_HREF}
+            onClick={(e) => e.stopPropagation()}
+            className={`inline-flex items-center gap-1 text-sm font-extrabold whitespace-nowrap hover:underline ${accent.link}`}
+          >
+            {o.cta} <MdOutlineArrowForward className="text-base" />
+          </Link>
+        </div>
+      )}
+    </article>
   );
 }

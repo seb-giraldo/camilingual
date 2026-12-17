@@ -21,34 +21,6 @@
   --shadow-card: 0 4px 20px -2px rgb(84 69 53 / 0.06);
   --shadow-float: 0 10px 25px -5px rgb(84 69 53 / 0.08);
   --shadow-panel: 0 15px 30px -5px rgb(84 69 53 / 0.08);
-
-  /* Course card expand/collapse (app/components/CourseCards.tsx) */
-  --animate-card-expand: card-expand-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-details-reveal: details-reveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
-
-  @keyframes card-expand-in {
-    from {
-      opacity: 0.75;
-      transform: scale(0.99);
-      transform-origin: top;
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-      transform-origin: top;
-    }
-  }
-
-  @keyframes details-reveal {
-    from {
-      opacity: 0;
-      transform: translateY(-6px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
 }
 
 @layer base {

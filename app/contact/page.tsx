@@ -79,11 +79,7 @@ export default function ContactPage() {
             </span>
           </div>
           <h1 className="font-serif text-4xl leading-tight font-bold tracking-tight text-ink md:text-5xl">
-            Let’s start a conversation.{" "}
-            <span className="font-normal italic text-toffee">
-              One message closer
-            </span>{" "}
-            to fluency.
+            Let’s start a conversation!
           </h1>
           <p className="max-w-3xl text-lg leading-relaxed text-ink/70">
             Whether you’re looking for personalized 1-on-1 coaching, group
@@ -93,18 +89,8 @@ export default function ContactPage() {
           </p>
           <div className="flex flex-wrap items-center gap-4 pt-1 text-sm font-semibold text-ink/70">
             <div className="flex items-center gap-1.5">
-              <MdOutlineVerified className="text-lg text-ocean" />
-              <span>100% Direct Response Rate</span>
-            </div>
-            <span className="text-line-strong">•</span>
-            <div className="flex items-center gap-1.5">
               <MdOutlineSchedule className="text-lg text-toffee" />
-              <span>Typical reply within 24h</span>
-            </div>
-            <span className="text-line-strong">•</span>
-            <div className="flex items-center gap-1.5">
-              <MdOutlineLanguage className="text-lg text-skyline" />
-              <span>Bilingual English &amp; Spanish</span>
+              <span>Typical reply within 48h</span>
             </div>
           </div>
         </div>
@@ -149,7 +135,7 @@ export default function ContactPage() {
               {infoTiles.map((tile) => (
                 <div
                   key={tile.label}
-                  className="flex items-start gap-4 rounded-xl border border-line bg-white p-4 shadow-soft transition-all hover:-translate-y-0.5"
+                  className="flex items-start gap-4 rounded-xl border border-line bg-white p-4 shadow-soft "
                 >
                   <div
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sand shadow-soft ${tile.iconClass}`}
