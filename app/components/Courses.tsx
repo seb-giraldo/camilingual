@@ -59,15 +59,8 @@ const courses: Course[] = [
     description: (
       <>
         <p>
-          Knowing English can be a great tool for your personal growth! It can
-          open up endless opportunities to make connections and advance
-          professionally. Likewise, after moving to a new community or country,
-          it can be the main tool used to connect with those around you.
-        </p>
-        <p>
-          Whatever the goal may be, I will design carefully curated courses
-          based on your personal language goals and learning style! My objective
-          is to give you all the tools necessary to meet your language goals!
+          Learning English may be that essential tool you need to exceed your
+          personal and professional goals!
         </p>
       </>
     ),
@@ -75,7 +68,7 @@ const courses: Course[] = [
       "In person or online",
       "Personalized Lesson Plan created from Initial Assessment and Questionnaire",
       "Course catered to your objective and learning style",
-      "Course can be edited based on your pace",
+      "Course moves at your pace",
       "Extra learning materials always provided",
     ],
     cta: { label: "Learn More", href: courseHref("english") },
@@ -89,75 +82,41 @@ const courses: Course[] = [
     description: (
       <>
         <p>
-          Learning Spanish can open doors for you that you may have never
-          imagined! Spanish acquisition gives you the opportunity to make
-          connections and advance professionally.
-        </p>
-        <p>
-          Have you wanted to learn Spanish to connect with your coworker,
-          friends, or partner? Have a trip planned to a predominantly Spanish
-          speaking country and want to be more immersed in the culture? Maybe
-          you studied Spanish in grade school or high school and retained
-          nothing outside of a few words or phrases and want to build on that.
-          Taking a college course and need more guided assistance? It’s also
-          possible that you have that foundation already and want a more in
-          depth understanding of the language.
-        </p>
-        <p>
-          Whatever the reason may be, I can create a curated course plan just
-          for you.
+          Learning Spanish can open professional and personal doors for you that
+          you may have never imagined!
         </p>
       </>
     ),
     highlights: [
-      "1- CEFR Levels A1 - A2 ",
-      "2- CEFR Levels B1 - B2",
-      "3- CEFR Levels C1 - C2",
+      "In person or online",
+      "10 week course semesters with encouragement to renew",
+      "Courses catered to individual needs",
+      "Course can be edited based on student pace",
+      "Extra learning materials always provided",
     ],
     cta: { label: "Learn More", href: courseHref("spanish") },
     accent: "toffee",
   },
   {
     tag: "Group Lessons",
-    meta: "Max 5 Students",
+    meta: "Min 5 Students",
     icon: MdOutlineGroups,
     title: "Group classes for English and Spanish",
     description: (
       <>
         <p>
-          Are you more motivated by learning alongside others? Looking to build
-          a community of people with shared goals and experiences? Maybe you
-          have a group of friends already that want an immersive language
-          experience together! If any of these sound like you, group classes are
-          the way to go! Group classes are separated by four levels of
-          acquisition:
+          Group Classes for English and Spanish. Learning in community is a
+          great opportunity for immersion! <br />
+          (5 Students Minimum)
         </p>
-        <p>
-          Group classes offer a dynamic way to immerse yourself in a new
-          language by learning alongside peers who share your journey. Organized
-          into 10-week semesters, each course follows a structured curriculum
-          tailored to your current proficiency level rather than the
-          individualized goals of private lessons. To reinforce what you learn
-          in class, all students receive ongoing study materials and complete
-          regular homework assignments.
-        </p>
-        {/* <p>Group classes are held in two formats:</p>
-        <ul className="list-disc space-y-1 pl-5">
-          <li>In person at a local library in the Greenville SC area once a week.</li>
-          <li>Online through Zoom around 6-9 P.M EST once a week.</li>
-        </ul>
-        <p>1- CEFR Levels A1 - A2</p>
-        <p>2- CEFR Levels B1 - B2</p>
-        <p>3- CEFR Levels C1 - C2</p>
-        <p>4- CEFR Levels D1 - D2</p> */}
       </>
     ),
     highlights: [
       "In person or online",
       "Dynamic community based learning",
       "Immersive experience",
-      "Tailored to your level of language acquisition ",
-      "Groups can be your family and friends!",
+      "Classes separated by acquisition levels",
+      "You can form your own group!",
     ],
     cta: { label: "Learn More", href: courseHref("group") },
     accent: "ocean",
@@ -171,20 +130,7 @@ const courses: Course[] = [
       <>
         <p>
           Having your staff learn a new language can grow your business in
-          unimaginable ways. CamiLingual’s staff language training will improve
-          workplace communication, boost employee confidence, and expand your
-          global business opportunities. Depending on the industry, I design
-          5-10 week courses for staff language training geared towards your
-          industry and giving them applicable language necessary to connect with
-          a variety of clientele in a way that is dynamic and engaging. My
-          favorite aspect of staff language training is how much fun language
-          immersion can be and how it forces people out of their comfort zones,
-          ultimately resulting in strengthened staff dynamics and interpersonal
-          skills.
-        </p>
-        <p>
-          Contact me for more information on courses and pricing! I look forward
-          to inspiring your staff to grow and learn in collaboration!
+          unimaginable ways.
         </p>
       </>
     ),
@@ -230,7 +176,7 @@ function CourseCard({ course }: { course: Course }) {
         <ul className="mt-5 space-y-2 text-xs font-semibold text-ink/80">
           {course.highlights.map((item) => (
             <li key={item} className="flex items-center gap-2">
-              <MdCheckCircle className={`text-base ${accent.text}`} />
+              <MdCheckCircle className={`shrink-0 text-base ${accent.text}`} />
               {item}
             </li>
           ))}

@@ -64,6 +64,7 @@ type Offering = {
   slug: CourseSlug;
   tag: string;
   meta?: string;
+  pricing?: string[];
   icon: IconType;
   title: string;
   /** Opening line, always visible. */
@@ -101,6 +102,7 @@ const offerings: Offering[] = [
     highlights: privateHighlights,
     accent: "ocean",
     cta: "Inquire Now",
+    pricing: ["$40 per 60 minutes", "$50 per 90 minutes"],
     details: {
       sections: [
         {
@@ -402,9 +404,26 @@ function OfferingCard({
             >
               {o.tag}
             </span>
+            <br />
             {o.meta && (
               <span className="rounded-full bg-sand px-3 py-1 text-xs font-bold whitespace-nowrap text-ink/70">
                 {o.meta}
+              </span>
+            )}
+            {isOpen && (
+              <span
+                className={`rounded-full px-3 py-1 text-xs font-bold whitespace-nowrap ${accent.tag}`}
+              >
+                {o.pricing ? (
+                  o.pricing.map((price, index) => (
+                    <span key={price}>
+                      {index > 0 && ", "}
+                      {price}
+                    </span>
+                  ))
+                ) : (
+                  <span>Contact for Pricing</span>
+                )}
               </span>
             )}
           </div>
@@ -457,7 +476,7 @@ function OfferingCard({
               </div>
             ))}
           </div>
-          <div className="flex justify-end rounded-lg bg-sand p-4">
+          <div className="flex items-center justify-end rounded-lg bg-sand p-4">
             <Link
               href={CTA_HREF}
               onClick={(e) => e.stopPropagation()}
