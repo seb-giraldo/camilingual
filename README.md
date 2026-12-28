@@ -15,7 +15,7 @@ CamiLingual provides personalized language tutoring services for all ages and pr
 - **UI Library:** React 19.3.0
 - **Styling:** Tailwind CSS 4
 - **Language:** TypeScript
-- **Icons:** Google Material Symbols
+- **Icons:** React Icons
 
 ## Getting Started
 
