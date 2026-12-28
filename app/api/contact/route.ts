@@ -2,8 +2,6 @@ import { Resend } from "resend";
 import { createElement } from "react";
 import { EmailTemplate } from "./email-template";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -13,8 +11,10 @@ export async function POST(request: Request) {
       return Response.json({ error: "Missing required fields" }, { status: 400 });
     }
 
+    // Created per request so builds don't require the API key
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const data = await resend.emails.send({
-      from: "CamiLingual <onboarding@resend.dev>",
+      from: "CamiLingual <contact@camilingual.com>",
       to: "camilingualbiz@gmail.com",
       replyTo: email,
       subject: `CamiLingual inquiry: ${program} – ${name}`,
