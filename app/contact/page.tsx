@@ -68,7 +68,7 @@ export default function ContactPage() {
       {/* Ambient background orbs */}
       <div className="pointer-events-none absolute top-0 right-1/4 -z-10 h-96 w-96 rounded-full bg-tangerine/15 blur-3xl" />
       <div className="pointer-events-none absolute top-80 -left-20 -z-10 h-80 w-80 rounded-full bg-skyline/25 blur-3xl" />
-      <div className="pointer-events-none absolute right-[-4rem] bottom-10 -z-10 h-80 w-80 rounded-full bg-toffee/10 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-10 -z-10 h-80 w-80 rounded-full bg-toffee/10 blur-3xl" />
 
       <div className="mx-auto max-w-7xl px-5 py-10 md:px-12">
         <div className="mb-10 flex max-w-4xl flex-col items-start gap-3">
@@ -149,7 +149,7 @@ export default function ContactPage() {
                     {tile.href ? (
                       <a
                         href={tile.href}
-                        className="break-words text-lg font-semibold text-ink transition-colors hover:text-toffee"
+                        className="text-lg font-semibold text-ink transition-colors hover:text-toffee"
                       >
                         {tile.value}
                       </a>
