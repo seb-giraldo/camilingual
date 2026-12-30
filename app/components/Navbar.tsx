@@ -21,7 +21,8 @@ export function Navbar() {
   return (
     <header className="relative sticky top-0 z-50 border-b border-line bg-cream/92 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-        <Link href="/" className="group flex items-center gap-3 z-1000">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- full reload so AOS replays */}
+        <a href="/" className="group flex items-center gap-3 z-1000">
           <figure className="flex w-40">
             <img
               className="w-full h-full"
@@ -29,7 +30,7 @@ export function Navbar() {
               alt="CamiLingual Logo"
             />
           </figure>
-        </Link>
+        </a>
 
         <nav className="hidden items-center gap-8 text-base font-semibold text-ink/80 md:flex">
           {navLinks.map((link) =>

@@ -41,7 +41,8 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid grid-flow-col grid-cols-2 grid-rows-[auto_auto] gap-x-6 gap-y-10 border-b border-ink/10 pb-12 md:grid-flow-row md:grid-rows-none md:gap-10 lg:grid-cols-5">
           <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
-            <Link href="/" className="flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- full reload so AOS replays */}
+            <a href="/" className="flex items-center gap-3">
               <figure>
                 <img src="/logo.png" alt="CamiLingual" className="h-10" />
               </figure>
@@ -52,7 +53,7 @@ export function Footer() {
               <span className="text-2xl font-extrabold tracking-tight">
                 Cami<span className="text-toffee">Lingual</span>
               </span> */}
-            </Link>
+            </a>
             <address className=" space-y-1.5 text-xs text-ink/90 not-italic">
               <p className="text-sm font-bold text-toffee">Camila Giraldo</p>
               <p className="flex items-center gap-2">

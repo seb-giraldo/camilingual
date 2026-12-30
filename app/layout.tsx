@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Merriweather, Plus_Jakarta_Sans } from "next/font/google";
+import "aos/dist/aos.css";
 import "./globals.css";
+import { AOSInit } from "./components/AOSInit";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 
@@ -30,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${jakarta.variable} ${merriweather.variable} scroll-smooth antialiased`}
     >
       <body className="flex min-h-screen flex-col" suppressHydrationWarning>
+        <AOSInit />
         <Navbar/>
         {children}
         <Footer/>

@@ -13,7 +13,16 @@ export function Hero() {
 
       <div className="relative z-10 justify-center flex mx-auto max-w-7xl px-6 h-full items-center">
         <div className="flex flex-col-reverse xl:flex-row xl:items-center justify-center gap-4 xl:gap-12 h-fit">
-          <div className="flex flex-col justify-center text-center xl:text-start xl:items-start gap-6 xl:col-span-7">
+          <div
+            className="flex flex-col justify-center text-center xl:text-start xl:items-start gap-6 xl:col-span-7"
+            data-aos="fade-left"
+            data-aos-offset="0"
+            data-aos-easing="ease-out-sine"
+            data-aos-delay="100"
+            data-aos-duration="1200"
+            data-aos-anchor="body"
+            data-aos-anchor-placement="top"
+          >
             <div className="hidden xl:inline-flex items-center gap-2 rounded-full border border-skyline/50 bg-skyline/20 px-3.5 py-1.5 text-ocean">
               <span className="h-2 w-2 animate-pulse rounded-full bg-ocean" />
               <span className="text-xs font-extrabold uppercase tracking-wider">
@@ -72,6 +81,11 @@ export function Hero() {
                   maskImage: headshotMask,
                   WebkitMaskImage: headshotMask,
                 }}
+                data-aos="fade-zoom-in"
+                data-aos-offset="0"
+                data-aos-easing="ease-in-sine"
+                data-aos-delay="700"
+                data-aos-duration="600"
               >
                 <img
                   src="headshot.jpg"
@@ -80,7 +94,14 @@ export function Hero() {
                 />
               </figure>
               <div className="absolute flex w-full items-center justify-center pt-8 pb-8 top-19.5 sm:top-34 xl:top-1">
-                <div className="relative flex w-full flex-col items-center justify-center p-6 text-center">
+                <div
+                  className="relative flex w-full flex-col items-center justify-center p-6 text-center"
+                  data-aos="fade-zoom-in"
+                  data-aos-offset="0"
+                  data-aos-easing="ease-in-sine"
+                  data-aos-delay="750"
+                  data-aos-duration="600"
+                >
                   <h3 className="font-serif text-sm sm:text-[20px] font-bold text-sand/100 z-2">
                     Camila Giraldo
                   </h3>
@@ -90,7 +111,16 @@ export function Hero() {
                 </div>
               </div>
 
-              <div className=" hidden xl:block relative -z-1 mx-2 rounded-2xl border border-line bg-white/95 p-4 shadow-panel backdrop-blur-md transition-all hover:shadow-2xl translate-y-28">
+              <div
+                className=" hidden xl:block relative -z-1 mx-2 rounded-2xl border border-line bg-white/95 p-4 shadow-panel backdrop-blur-md transition-all hover:shadow-2xl translate-y-28"
+                data-aos="fade-zoom-in"
+                data-aos-offset="-200"
+                data-aos-easing="ease-in-sine"
+                data-aos-delay="500"
+                data-aos-duration="600"
+                data-aos-anchor="body"
+                data-aos-anchor-placement="top"
+              >
                 <div className="mb-2 flex items-center justify-between">
                   <h4 className="flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-ocean">
                     <MdOutlinePsychology className="text-base" />
